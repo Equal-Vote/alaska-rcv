@@ -22,10 +22,6 @@ import Video from './components/Video';
 import { getTransitions, ElectionDetails, DimensionTag } from './Transitions';
 import { getDimensionFromURL } from './TransitionTemplates';
 
-// simState stays `any` for now: it is a bag of GameObject instances from the
-// untyped .js modules, so typing it properly means typing those first (see the
-// note in tsconfig.json about allowJs). The other two members are typed, which
-// is what consumers actually destructure.
 // The simulation state: a bag of GameObject instances keyed by name, plus
 // fields attached after construction. The index signature covers the game
 // objects; the named fields are the ones code actually reads back.
@@ -43,6 +39,9 @@ export interface SimState {
 }
 
 export interface SimContextValue {
+    // `any` rather than SimState for now: consumers reach into the untyped
+    // GameObject instances from the .js modules, so typing this properly means
+    // typing those first (see #64 on allowJs).
     simState: any;
     updateSimIndex: (nextIndex: number | ((i: number) => number), fullReset?: boolean) => void;
     refreshBool: boolean;

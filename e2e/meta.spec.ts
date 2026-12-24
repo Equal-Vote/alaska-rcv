@@ -23,8 +23,13 @@ test('other paths fall back to the home page', async ({ request }) => {
   }
 });
 
-test('the preview images are served', async ({ request }) => {
-  for (const path of ['/social.png', '/nyc25.png']) {
-    expect((await request.get(path)).headers()['content-type'], path).toBe('image/png');
+test('every election has its own preview image', async ({ request }) => {
+  const images = Object.values(electionPages).map(({ image }) => image);
+  expect(new Set(images).size).toBe(images.length);
+
+  for (const [tag, { image }] of Object.entries(electionPages)) {
+    const html = await (await request.get(`/${tag}`)).text();
+    expect(html, tag).toContain(`content="https://realrcv.equalvote.org/${image}"`);
+    expect((await request.get(`/${image}`)).headers()['content-type'], image).toBe('image/png');
   }
 });

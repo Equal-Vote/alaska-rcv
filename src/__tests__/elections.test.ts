@@ -20,9 +20,17 @@ describe('election content', () => {
   });
 
   it('has a matching static page entry for every election', () => {
-    const pageTitles = Object.entries(electionPages).map(([tag, { title }]) => [tag, title]);
-    expect(Object.fromEntries(pageTitles)).toEqual(
-      Object.fromEntries(elections.map((e) => [e.tag, e.title])),
+    const pages = Object.entries(electionPages).map(([tag, { title, candidates }]) => [
+      tag,
+      { title, candidates },
+    ]);
+    expect(Object.fromEntries(pages)).toEqual(
+      Object.fromEntries(
+        elections.map(({ tag, title, names }) => [
+          tag,
+          { title, candidates: `${names.center}, ${names.left}, and ${names.right}` },
+        ]),
+      ),
     );
   });
 

@@ -25,7 +25,7 @@
     "build": "rsbuild build",
     "test": "rstest run",
     "test:e2e": "npm run build && playwright test",
-    "serve": "serve -s build -l 3000",
+    "serve": "serve build -l 3000",
     "lint": "eslint src"
   },
   "eslintConfig": {

@@ -49,7 +49,7 @@ export default defineConfig({
     screenshot: 'only-on-failure',
   },
 
-  // `serve -s build` is the same static server the Dockerfile ships, so this
+  // `npm run serve` is the same static server the Dockerfile ships, so this
   // exercises the real production bundle rather than the dev server. It needs
   // `npm run build` to have run first -- the `test:e2e` script does that, and
   // in CI the Build step already has.

@@ -32,7 +32,7 @@ export default ({election, navTop}) => {
                 height: '77px'
             }}
         >
-            <a href='https://equal.vote'>
+            <a href='https://www.equalvote.org'>
                 <Box sx={{
                     height: {xs: '35px', md: '50px'},
                     width: {xs: '35px', md: '184px'},

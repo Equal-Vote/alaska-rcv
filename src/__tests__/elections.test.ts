@@ -1,5 +1,6 @@
 import { describe, it, expect } from '@rstest/core';
 import { elections, dimensionNames, getTransitions } from '../Transitions';
+import { electionPages } from '../../electionPages';
 import type { DimensionTag } from '../Transitions';
 
 // SimContext.tsx builds exactly this many Voter objects, and an election's
@@ -16,6 +17,13 @@ const KNOWN_CAMP_SUM_DEVIATIONS: Record<string, number> = { moab21: 201 };
 describe('election content', () => {
   it('has at least one election', () => {
     expect(elections.length).toBeGreaterThan(0);
+  });
+
+  it('has a matching static page entry for every election', () => {
+    const pageTitles = Object.entries(electionPages).map(([tag, { title }]) => [tag, title]);
+    expect(Object.fromEntries(pageTitles)).toEqual(
+      Object.fromEntries(elections.map((e) => [e.tag, e.title])),
+    );
   });
 
   it('has unique tags', () => {

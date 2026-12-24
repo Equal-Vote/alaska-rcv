@@ -17,7 +17,8 @@
     <meta property="og:site_name" content="Real World RCV"/>
     <meta property="og:description" content="Explore interactive simulations of real ranked choice voting (RCV) elections, including Alaska 2022, NYC 2025, and Burlington 2009, and see how the votes played out."/>
     <meta property="og:type" content="website"/>
-    <!-- Must be static: most link-preview crawlers don't run JavaScript -->
+    <!-- Must be static: most link-preview crawlers don't run JavaScript.
+      electionPages.ts swaps in per-election values at build time. -->
     <meta property="og:image" content="https://realrcv.equal.vote/social.png"/>
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
@@ -39,18 +40,6 @@
       gtag('config', 'AW-11098495258');
     </script>
 
-    <!-- set OG -->
-    <script type="text/javascript">
-      let key = window.location.pathname.split('/')[1];
-      if(key == '') key = window.location.href.split('?/')[1]
-      if(key == 'nyc25') {
-        document.querySelector('meta[property="og:image"]').setAttribute('content', 'https://realrcv.equal.vote/nyc25.png');
-        document.querySelector('meta[property="og:image:width"]').setAttribute('content', '800');
-        document.querySelector('meta[property="og:image:height"]').setAttribute('content', '800');
-        document.querySelector('meta[property="og:image:alt"]').setAttribute('content', 'Simulation of the 2025 NYC mayoral primary with Lander, Mamdani, and Cuomo');
-      }
-    </script>
-    
     <!-- Matomo -->
     <script>
       var _paq = window._paq = window._paq || [];

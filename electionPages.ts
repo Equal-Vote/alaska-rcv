@@ -7,11 +7,11 @@ import type { RsbuildPlugin } from '@rsbuild/core';
 //
 // Titles are repeated here because the election content imports images and JSX,
 // which this build config can't load. elections.test.ts keeps the two in sync.
-// Images are 1200x630 captures of each simulation's first-round tally, apart from
-// the two that were made by hand.
+// Images must be 1200x630, the size declared in index.html. Other shapes get
+// cropped in previews.
 export const electionPages: Record<
   string,
-  { title: string; candidates: string; image: string; isSquare?: boolean }
+  { title: string; candidates: string; image: string }
 > = {
   alaska22general: {
     title: 'Alaska 2022 US Representative General Election',
@@ -51,8 +51,7 @@ export const electionPages: Record<
   nyc25: {
     title: 'New York City 2025 Democratic Mayor Election',
     candidates: 'Lander, Mamdani, and Cuomo',
-    image: 'nyc25.png',
-    isSquare: true,
+    image: 'social/nyc25.png',
   },
   oakland22: {
     title: 'Oakland 2022 School Director Election',
@@ -72,7 +71,7 @@ export const electionPages: Record<
 };
 
 export const renderElectionPage = (indexHtml: string, tag: string): string => {
-  const { title, candidates, image, isSquare } = electionPages[tag];
+  const { title, candidates, image } = electionPages[tag];
   let html = indexHtml;
 
   const replace = (pattern: RegExp, value: string) => {
@@ -90,12 +89,6 @@ export const renderElectionPage = (indexHtml: string, tag: string): string => {
   setMeta('og:description', description);
   setMeta('og:image', `https://realrcv.equalvote.org/${image}`);
   setMeta('og:image:alt', `Simulation of the ${title} with ${candidates}`);
-  if (isSquare) {
-    setMeta('og:image:width', '800');
-    setMeta('og:image:height', '800');
-    // The large card would crop a square image.
-    setMeta('twitter:card', 'summary');
-  }
   return html;
 };
 

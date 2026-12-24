@@ -7,28 +7,72 @@ import type { RsbuildPlugin } from '@rsbuild/core';
 //
 // Titles are repeated here because the election content imports images and JSX,
 // which this build config can't load. elections.test.ts keeps the two in sync.
-export const electionPages: Record<string, { title: string; squareImage?: { file: string; alt: string } }> = {
-  alaska22general: { title: 'Alaska 2022 US Representative General Election' },
-  alaska22: { title: 'Alaska 2022 US Representative Special Election' },
-  aspen09: { title: 'Aspen 2009 Council Election' },
-  burlington09: { title: 'Burlington 2009 Mayor Election' },
-  minneapolis21: { title: 'Minneapolis 2021 Ward 2 City Council Election' },
-  moab21: { title: 'Moab 2021 City Council Election' },
-  nyc21: { title: 'New York City 2021 Democratic Mayor Election' },
+// Images are 1200x630 captures of each simulation's first-round tally, apart from
+// the two that were made by hand.
+export const electionPages: Record<
+  string,
+  { title: string; candidates: string; image: string; isSquare?: boolean }
+> = {
+  alaska22general: {
+    title: 'Alaska 2022 US Representative General Election',
+    candidates: 'Begich, Peltola, and Palin',
+    image: 'social/alaska22general.png',
+  },
+  alaska22: {
+    title: 'Alaska 2022 US Representative Special Election',
+    candidates: 'Begich, Peltola, and Palin',
+    image: 'social.png',
+  },
+  aspen09: {
+    title: 'Aspen 2009 Council Election',
+    candidates: 'Johnson, Torre, and Behrendt',
+    image: 'social/aspen09.png',
+  },
+  burlington09: {
+    title: 'Burlington 2009 Mayor Election',
+    candidates: 'Montroll, Kiss, and Wright',
+    image: 'social/burlington09.png',
+  },
+  minneapolis21: {
+    title: 'Minneapolis 2021 Ward 2 City Council Election',
+    candidates: 'Gordon, Worlobah, and Arab',
+    image: 'social/minneapolis21.png',
+  },
+  moab21: {
+    title: 'Moab 2021 City Council Election',
+    candidates: 'Wojciechowski, Taylor, and Kovash',
+    image: 'social/moab21.png',
+  },
+  nyc21: {
+    title: 'New York City 2021 Democratic Mayor Election',
+    candidates: 'Wiley, Adams, and Garcia',
+    image: 'social/nyc21.png',
+  },
   nyc25: {
     title: 'New York City 2025 Democratic Mayor Election',
-    squareImage: {
-      file: 'nyc25.png',
-      alt: 'Simulation of the 2025 New York City Democratic mayoral primary with Lander, Mamdani, and Cuomo',
-    },
+    candidates: 'Lander, Mamdani, and Cuomo',
+    image: 'nyc25.png',
+    isSquare: true,
   },
-  oakland22: { title: 'Oakland 2022 School Director Election' },
-  pierce08: { title: 'Pierce County WA 2008 County Executive Election' },
-  'san-francisco20': { title: 'San Francisco 2020 District 7 Board of Supervisors Election' },
+  oakland22: {
+    title: 'Oakland 2022 School Director Election',
+    candidates: 'Manigo, Hutchinson, and Resnick',
+    image: 'social/oakland22.png',
+  },
+  pierce08: {
+    title: 'Pierce County WA 2008 County Executive Election',
+    candidates: 'Goings, McCarthy, and Bunney',
+    image: 'social/pierce08.png',
+  },
+  'san-francisco20': {
+    title: 'San Francisco 2020 District 7 Board of Supervisors Election',
+    candidates: 'Nguyen, Melgar, and Engardio',
+    image: 'social/san-francisco20.png',
+  },
 };
 
 export const renderElectionPage = (indexHtml: string, tag: string): string => {
-  const { title, squareImage } = electionPages[tag];
+  const { title, candidates, image, isSquare } = electionPages[tag];
   let html = indexHtml;
 
   const replace = (pattern: RegExp, value: string) => {
@@ -44,11 +88,11 @@ export const renderElectionPage = (indexHtml: string, tag: string): string => {
   setMeta('description', description);
   setMeta('og:title', title);
   setMeta('og:description', description);
-  if (squareImage) {
-    setMeta('og:image', `https://realrcv.equalvote.org/${squareImage.file}`);
+  setMeta('og:image', `https://realrcv.equalvote.org/${image}`);
+  setMeta('og:image:alt', `Simulation of the ${title} with ${candidates}`);
+  if (isSquare) {
     setMeta('og:image:width', '800');
     setMeta('og:image:height', '800');
-    setMeta('og:image:alt', squareImage.alt);
     // The large card would crop a square image.
     setMeta('twitter:card', 'summary');
   }

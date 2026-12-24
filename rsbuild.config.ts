@@ -1,9 +1,10 @@
 import { defineConfig } from '@rsbuild/core';
 import { pluginReact } from '@rsbuild/plugin-react';
 import { pluginEslint } from '@rsbuild/plugin-eslint';
+import { pluginElectionPages } from './electionPages';
 
 export default defineConfig({
-  plugins: [pluginReact(), pluginEslint()],
+  plugins: [pluginReact(), pluginEslint(), pluginElectionPages()],
   html: {
     template: './public/index.html',
   },

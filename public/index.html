@@ -11,16 +11,25 @@
     <meta name="theme-color" content="#000000" />
     <meta
       name="description"
-      content="Visualize Real World RCV elections"
+      content="Explore interactive simulations of real ranked choice voting (RCV) elections, including Alaska 2022, NYC 2025, and Burlington 2009, and see how the votes played out."
     />
-    <meta name="og:title" content="Real World RCV"/>
-    <meta name="og:description" content="Visualize Real World RCV elections"/>
+    <meta property="og:title" content="Real World RCV: Ranked Choice Voting Case Studies"/>
+    <meta property="og:site_name" content="Real World RCV"/>
+    <meta property="og:description" content="Explore interactive simulations of real ranked choice voting (RCV) elections, including Alaska 2022, NYC 2025, and Burlington 2009, and see how the votes played out."/>
+    <meta property="og:type" content="website"/>
+    <!-- Must be static: most link-preview crawlers don't run JavaScript.
+      electionPages.ts swaps in per-election values at build time. -->
+    <meta property="og:image" content="https://realrcv.equal.vote/social.png"/>
+    <meta property="og:image:width" content="1200"/>
+    <meta property="og:image:height" content="630"/>
+    <meta property="og:image:alt" content="Simulation of Alaska's 2022 special election with Begich, Peltola, and Palin"/>
+    <meta name="twitter:card" content="summary_large_image"/>
     <!--
       manifest.json provides metadata used when your web app is installed on a
       user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
     -->
     <link rel="manifest" href="/manifest.json" />
-    <title>Real World RCV</title>
+    <title>Real World RCV: Ranked Choice Voting Case Studies</title>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=AW-11098495258"></script>
     <script>
@@ -31,17 +40,6 @@
       gtag('config', 'AW-11098495258');
     </script>
 
-    <!-- set OG -->
-    <script type="text/javascript">
-      let key = window.location.pathname.split('/')[1];
-      if(key == '') key = window.location.href.split('?/')[1]
-      let link = document.createElement('meta');
-      link.setAttribute('name', 'og:image')
-      if(key == 'nyc25') link.setAttribute('content', 'https://realrcv.equal.vote/nyc25.png');
-      if(key == 'alaska22') link.setAttribute('content', 'https://realrcv.equal.vote/alaska22.png');
-      document.getElementsByTagName('head')[0].appendChild(link);
-    </script>
-    
     <!-- Matomo -->
     <script>
       var _paq = window._paq = window._paq || [];

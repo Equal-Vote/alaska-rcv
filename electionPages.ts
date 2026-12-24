@@ -2,9 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { RsbuildPlugin } from '@rsbuild/core';
 
-// GitHub Pages serves <tag>.html at /<tag>. Without such a file, /<tag> falls
-// through to 404.html, whose redirect works for people but not for link-preview
-// crawlers, which see a 404 status.
+// Link-preview crawlers don't run JavaScript, so each election needs its own HTML
+// file with its own meta tags. serve.json maps /<tag> and /<tag>/... to it.
 //
 // Titles are repeated here because the election content imports images and JSX,
 // which this build config can't load. elections.test.ts keeps the two in sync.
@@ -46,7 +45,7 @@ export const renderElectionPage = (indexHtml: string, tag: string): string => {
   setMeta('og:title', title);
   setMeta('og:description', description);
   if (squareImage) {
-    setMeta('og:image', `https://realrcv.equal.vote/${squareImage.file}`);
+    setMeta('og:image', `https://realrcv.equalvote.org/${squareImage.file}`);
     setMeta('og:image:width', '800');
     setMeta('og:image:height', '800');
     setMeta('og:image:alt', squareImage.alt);
@@ -54,6 +53,21 @@ export const renderElectionPage = (indexHtml: string, tag: string): string => {
     setMeta('twitter:card', 'summary');
   }
   return html;
+};
+
+// This replaces `serve -s`, whose catch-all rewrite sends every path to index.html
+// before any other rule. serve applies rewrites repeatedly to their own output, so
+// the patterns exclude dots to keep /<tag>.html from being rewritten again.
+export const serveConfig = {
+  cleanUrls: false,
+  rewrites: [
+    ...Object.keys(electionPages).flatMap((tag) => [
+      { source: `/${tag}`, destination: `/${tag}.html` },
+      { source: `/${tag}/:rest([^.]+)`, destination: `/${tag}.html` },
+    ]),
+    { source: '/', destination: '/index.html' },
+    { source: '/:path([^.]+)', destination: '/index.html' },
+  ],
 };
 
 export const pluginElectionPages = (): RsbuildPlugin => ({
@@ -65,6 +79,7 @@ export const pluginElectionPages = (): RsbuildPlugin => ({
       Object.keys(electionPages).forEach((tag) =>
         fs.writeFileSync(path.join(distPath, `${tag}.html`), renderElectionPage(indexHtml, tag)),
       );
+      fs.writeFileSync(path.join(distPath, 'serve.json'), JSON.stringify(serveConfig, null, 2));
     });
   },
 });
